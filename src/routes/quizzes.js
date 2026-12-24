@@ -94,11 +94,11 @@ router.post('/', authMiddleware, async (req, res) => {
 
     // Insert Quiz details
     const [quizResult] = await connection.query(
-      'INSERT INTO quizzes (title, description, creator_id) VALUES (?, ?, ?)',
+      'INSERT INTO quizzes (title, description, creator_id) VALUES (?, ?, ?) RETURNING id',
       [title, description, req.user.id]
     );
 
-    const quizId = quizResult.insertId;
+    const quizId = quizResult[0]?.id || quizResult.insertId;
 
     // Insert Questions
     for (const q of questions) {
